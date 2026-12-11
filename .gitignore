@@ -1,0 +1,19 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.lock.info
+*.tfplan
+tfplan*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Local credentials and generated secrets
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+credentials
+credentials.*
