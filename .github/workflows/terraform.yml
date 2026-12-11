@@ -65,13 +65,14 @@ jobs:
       - name: Get temporary AWS credentials with OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: arn:aws:iam::594574399449:role/github-actions-terraform
+          role-session-name: github-actions-terraform
           aws-region: us-east-1
 
       - name: Initialize remote state
         run: >-
           terraform init
-          -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          -backend-config="bucket=three-tier-terraform-state-594574399449"
           -backend-config="key=three-tier/terraform.tfstate"
           -backend-config="region=us-east-1"
           -backend-config="encrypt=true"
