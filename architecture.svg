@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 850" role="img" aria-labelledby="title desc">
+  <title id="title">Three-tier AWS project architecture</title>
+  <desc id="desc">AWS region us-east-1 with a VPC across two Availability Zones. An internet gateway and load balancer route requests to Ubuntu web instances in public subnets. Planned application instances and a Multi-AZ PostgreSQL database are in private subnets. A NAT gateway provides outbound access.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
+    </marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .small { font-size: 14px; fill: #526174; }
+      .label { font-size: 16px; font-weight: 700; }
+      .box-title { font-size: 17px; font-weight: 700; }
+      .outer { fill: #fff; stroke: #64748b; stroke-width: 2; }
+      .vpc { fill: #fbfefb; stroke: #26834a; stroke-width: 3; }
+      .az { fill: #fff; stroke: #aab5c4; stroke-width: 1.5; }
+      .public { fill: #eaf6ee; stroke: #86bd95; stroke-width: 1.5; }
+      .app { fill: #edf5fc; stroke: #88afd2; stroke-width: 1.5; }
+      .database { fill: #f0f2ff; stroke: #9ba8df; stroke-width: 1.5; }
+      .actual { fill: #fff; stroke: #34445b; stroke-width: 2; }
+      .planned { fill: #fff; stroke: #718096; stroke-width: 2; stroke-dasharray: 8 6; }
+      .flow { stroke: #475569; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .planned-flow { stroke: #718096; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .egress { stroke: #2563eb; stroke-width: 2.5; fill: none; stroke-dasharray: 7 5; marker-end: url(#blueArrow); }
+    </style>
+  </defs>
+
+  <rect width="1280" height="850" fill="#f5f7fb"/>
+  <text x="48" y="48" font-size="28" font-weight="700">Three-Tier AWS Architecture</text>
+  <text x="48" y="76" class="small">Terraform project • us-east-1 • two Availability Zones</text>
+
+  <rect x="34" y="100" width="1212" height="716" rx="14" class="outer"/>
+  <text x="58" y="132" class="label">AWS Cloud</text>
+  <rect x="112" y="148" width="1104" height="642" rx="12" class="vpc"/>
+  <text x="136" y="180" class="label">VPC 10.0.0.0/16</text>
+
+  <rect x="155" y="198" width="144" height="56" rx="10" class="actual"/>
+  <text x="227" y="222" text-anchor="middle" class="box-title">Internet</text>
+  <text x="227" y="242" text-anchor="middle" class="small">users</text>
+
+  <rect x="332" y="198" width="166" height="56" rx="10" class="actual"/>
+  <text x="415" y="222" text-anchor="middle" class="box-title">Internet</text>
+  <text x="415" y="242" text-anchor="middle" class="small">Gateway</text>
+
+  <rect x="583" y="194" width="498" height="64" rx="12" fill="#fff7e6" stroke="#d59a31" stroke-width="2"/>
+  <text x="832" y="220" text-anchor="middle" class="box-title">Application Load Balancer</text>
+  <text x="832" y="242" text-anchor="middle" class="small">Public HTTP entry point</text>
+
+  <path d="M299 226 H326" class="flow"/>
+  <path d="M498 226 H575" class="flow"/>
+
+  <rect x="247" y="278" width="450" height="46" rx="8" fill="#f0f4f8" stroke="#b6c1ce"/>
+  <text x="472" y="307" text-anchor="middle" class="label">Availability Zone A</text>
+  <rect x="727" y="278" width="450" height="46" rx="8" fill="#f0f4f8" stroke="#b6c1ce"/>
+  <text x="952" y="307" text-anchor="middle" class="label">Availability Zone B</text>
+
+  <rect x="247" y="334" width="450" height="142" rx="10" class="public"/>
+  <text x="265" y="359" class="label">Public subnet • 10.0.0.0/24</text>
+  <rect x="274" y="374" width="205" height="78" rx="9" class="actual"/>
+  <text x="376" y="402" text-anchor="middle" class="box-title">Ubuntu web EC2</text>
+  <text x="376" y="426" text-anchor="middle" class="small">Auto Scaling group</text>
+  <rect x="497" y="374" width="176" height="78" rx="9" class="actual"/>
+  <text x="585" y="402" text-anchor="middle" class="box-title">NAT Gateway</text>
+  <text x="585" y="426" text-anchor="middle" class="small">outbound access</text>
+
+  <rect x="727" y="334" width="450" height="142" rx="10" class="public"/>
+  <text x="745" y="359" class="label">Public subnet • 10.0.1.0/24</text>
+  <rect x="824" y="374" width="250" height="78" rx="9" class="actual"/>
+  <text x="949" y="402" text-anchor="middle" class="box-title">Ubuntu web EC2</text>
+  <text x="949" y="426" text-anchor="middle" class="small">Auto Scaling group</text>
+
+  <path d="M760 258 C735 288 510 315 405 368" class="flow"/>
+  <path d="M910 258 C948 294 979 320 964 368" class="flow"/>
+
+  <rect x="247" y="496" width="450" height="122" rx="10" class="app"/>
+  <text x="265" y="522" class="label">Private app subnet • 10.0.2.0/24</text>
+  <rect x="340" y="538" width="260" height="62" rx="9" class="planned"/>
+  <text x="470" y="563" text-anchor="middle" class="box-title">App EC2 / Auto Scaling</text>
+  <text x="470" y="585" text-anchor="middle" class="small">planned — not provisioned yet</text>
+
+  <rect x="727" y="496" width="450" height="122" rx="10" class="app"/>
+  <text x="745" y="522" class="label">Private app subnet • 10.0.3.0/24</text>
+  <rect x="820" y="538" width="260" height="62" rx="9" class="planned"/>
+  <text x="950" y="563" text-anchor="middle" class="box-title">App EC2 / Auto Scaling</text>
+  <text x="950" y="585" text-anchor="middle" class="small">planned — not provisioned yet</text>
+
+  <path d="M410 452 C418 485 445 502 460 530" class="planned-flow"/>
+  <path d="M956 452 C950 485 950 501 950 530" class="planned-flow"/>
+  <path d="M583 414 C673 464 711 499 734 544" class="egress"/>
+  <text x="668" y="478" text-anchor="middle" class="small" fill="#2563eb">private outbound route</text>
+
+  <rect x="247" y="638" width="450" height="126" rx="10" class="database"/>
+  <text x="265" y="664" class="label">Private DB subnet • 10.0.4.0/24</text>
+  <rect x="340" y="680" width="260" height="64" rx="9" class="actual"/>
+  <text x="470" y="707" text-anchor="middle" class="box-title">PostgreSQL primary</text>
+  <text x="470" y="730" text-anchor="middle" class="small">encrypted • Multi-AZ</text>
+
+  <rect x="727" y="638" width="450" height="126" rx="10" class="database"/>
+  <text x="745" y="664" class="label">Private DB subnet • 10.0.5.0/24</text>
+  <rect x="820" y="680" width="260" height="64" rx="9" class="actual"/>
+  <text x="950" y="707" text-anchor="middle" class="box-title">PostgreSQL standby</text>
+  <text x="950" y="730" text-anchor="middle" class="small">managed by Amazon RDS</text>
+
+  <path d="M470 600 V672" class="planned-flow"/>
+  <text x="704" y="794" text-anchor="middle" class="small">Solid boxes are in Terraform state • dashed boxes show the app tier still to build</text>
+</svg>
